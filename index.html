@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Coup de Feu des Open Badges</title>
+<style>
+:root{--bg:#1f1a16;--bg2:#3a2a20;--red:#c8102e;--gold:#ff9f1c;--ink:#fff8ec;--card:#fffaf0;--txt:#2a1f18;--ok:#2e9e5b;--ko:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS",Verdana,sans-serif;color:var(--ink);background:radial-gradient(circle at 50% 0,var(--bg2),var(--bg) 70%);overflow-x:hidden}
+.nappe{height:26px;position:relative;z-index:1;background:repeating-conic-gradient(var(--red) 0 25%,#fff 0 50%) 0 0/26px 26px;animation:slide 6s linear infinite;box-shadow:0 4px 10px #0008}
+@keyframes slide{to{background-position:52px 0}}
+.fl{position:fixed;bottom:-40px;pointer-events:none;z-index:0;animation:up linear infinite;opacity:.75}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg)}}
+.chef{position:fixed;bottom:6px;left:-80px;font-size:2.2rem;z-index:1;pointer-events:none;animation:run 12s linear infinite}
+@keyframes run{to{transform:translateX(calc(100vw + 160px))}}
+main{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:12px 16px 60px;text-align:center}
+h1{font-family:Georgia,serif;font-size:clamp(1.6rem,6vw,2.4rem);margin:10px 0;color:var(--gold);text-shadow:0 2px 0 #000a;animation:flame 1.8s ease-in-out infinite alternate}
+@keyframes flame{from{text-shadow:0 2px 0 #000a,0 0 6px #ff6b0055}to{text-shadow:0 2px 0 #000a,0 0 22px #ff6b00}}
+.sub{opacity:.92;margin:0 0 14px}
+.card{background:var(--card);color:var(--txt);border-radius:18px;padding:20px;box-shadow:0 8px 24px #000a;border:3px solid var(--gold);text-align:left;animation:rise .5s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.btn{display:block;width:100%;margin:10px 0 0;padding:14px 16px;font:inherit;font-size:1rem;border-radius:12px;border:2px solid var(--red);background:#fff;color:var(--txt);cursor:pointer;text-align:left;transition:transform .15s,background .2s}
+.btn:hover:not(:disabled){background:#ffeceb;transform:translateX(6px)}
+.btn.go{background:var(--red);color:#fff;text-align:center;font-weight:bold;font-size:1.1rem}
+.btn.go:hover{background:#a50d26;transform:scale(1.04)}
+.btn.ok{background:#d9f5e3;border-color:var(--ok);animation:pulse .5s}
+.btn.ko{background:#fde0dc;border-color:var(--ko);animation:shake .4s}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.bar{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:10px;color:#6b5b50}
+.prog{height:8px;background:#eadfcc;border-radius:8px;overflow:hidden;margin-bottom:14px}
+.prog div{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));width:0;transition:width .3s}
+.q{font-size:1.15rem;font-weight:bold;margin:6px 0}
+.tag{display:inline-block;background:var(--red);color:#fff;padding:3px 10px;border-radius:20px;font-size:.8rem}
+.fb{margin-top:12px;padding:10px 12px;border-radius:10px;background:#fff0c9;font-size:.95rem;animation:rise .4s}
+.plate{margin:6px auto;max-width:300px}
+.plate svg{width:100%;height:auto}
+.steam path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:0;animation:steam 3s ease-in infinite}
+.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+@keyframes steam{0%{opacity:0;transform:translateY(10px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-22px)}}
+.hat{animation:hop 2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.orn{transform-origin:center;transform-box:fill-box;transition:opacity .5s,transform .5s}
+.orn.off{opacity:.15;transform:scale(.5)}
+.orn.on{opacity:1;animation:pop .6s,bob 2.4s ease-in-out .6s infinite}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.5)}100%{transform:scale(1)}}
+@keyframes bob{50%{transform:translateY(3px)}}
+.wall{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}
+.med{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;background:#2b2b2b;border:3px solid #777;filter:grayscale(1);opacity:.5}
+.med.got{background:radial-gradient(circle,#fff6c9,var(--gold));border-color:#b8860b;filter:none;opacity:1;box-shadow:0 0 14px var(--gold);animation:hop 1.6s ease-in-out infinite}
+.big{font-size:2.4rem;display:inline-block;animation:hop 1.3s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-10px) rotate(-6deg)}}
+.fall{position:fixed;top:-30px;font-size:1.7rem;z-index:5;animation:drop 3s linear forwards;pointer-events:none}
+@keyframes drop{to{transform:translateY(110vh) rotate(360deg)}}
+.fiche{border:3px dashed var(--red);border-radius:14px;padding:12px 14px;margin:14px 0;background:#fff;text-align:left}
+.fiche input{width:100%;padding:10px;font:inherit;border:2px solid var(--gold);border-radius:10px}
+.fiche ul{padding-left:18px;margin:6px 0}
+.fiche .note{background:#fff0c9;border-radius:8px;padding:8px}
+@media (prefers-reduced-motion:reduce){.fl,.chef,.nappe,h1,.card,.fb,.steam path,.hat,.orn.on,.btn.ok,.btn.ko,.big,.med.got,.fall{animation:none}}
+</style>
+</head>
+<body>
+<div class="nappe" aria-hidden="true"></div>
+<div id="fl" aria-hidden="true"></div>
+<div class="chef" aria-hidden="true">🧑‍🍳🍳</div>
+<main id="app"></main>
+<script>
+var ROUNDS=[
+{n:"Mise en place : vrai ou faux ?",ic:"🔪",min:4,q:[
+["Un open badge prouve ce que je sais faire.",["Vrai","Faux"],0,"Oui : c’est une preuve numérique de ce que je sais faire, de ce que j’ai appris ou vécu."],
+["Un open badge existe seulement pour les diplômés.",["Vrai","Faux"],1,"Faux : un badge reconnaît aussi ce qu’aucun diplôme ne montre."],
+["Un badge arrive automatiquement, sans démarche.",["Vrai","Faux"],1,"Faux : il se demande (lien, formulaire, preuves) et doit répondre aux critères."],
+["Je peux montrer mes badges à un recruteur.",["Vrai","Faux"],0,"Vrai, si je choisis de les rendre publics."],
+["Un badge masqué reste visible par un recruteur.",["Vrai","Faux"],1,"Faux : un badge privé reste invisible tant que je n’active pas le partage."]]},
+{n:"La recette du badge",ic:"🧂",min:3,q:[
+["Que peut reconnaître un open badge ?",["Seulement un diplôme","Une compétence, une connaissance ou une expérience vécue","Seulement un emploi"],1,"Trois types de reconnaissance : compétence, connaissance, expérience vécue."],
+["Qui délivre un badge ?",["La personne qui le reçoit","N’importe quel internaute","L’organisme émetteur (ici l’INFREP)"],2,"L’organisme émetteur délivre le badge, avec ses critères."],
+["Pourquoi un badge est-il difficile à falsifier ?",["Ses informations sont liées au badge","Il est imprimé en couleur","Il est protégé par un mot de passe commun"],0,"Le badge est une image qui contient des informations enregistrées : qui, qui délivre, quels critères."],
+["Quel est le lien entre un badge et un diplôme (CAP, titre pro) ?",["Le badge remplace le diplôme","Le badge complète le diplôme, sans le remplacer","Le diplôme n’a plus de valeur"],1,"Le badge complète un diplôme ; sa valeur dépend de l’organisme et des preuves."]]},
+{n:"Le menu INFREP",ic:"📋",min:3,q:[
+["Combien de familles compte le catalogue INFREP ?",["3","5","7"],2,"Sept familles : soft skills, mobilité, métiers, engagement, rôles et missions, rôles - reconnaissance ouverte, compétences de base."],
+["« Organiser ses déplacements » (venir en cuisine à l’heure, en transport) : quelle famille ?",["Mobilité","Métiers","Compétences de base"],0,"C’est la famille Mobilité."],
+["« Écocitoyenneté, rôle de délégué » (par exemple lutter contre le gaspillage) : quelle famille ?",["Soft skills","Engagement social et environnemental","Mobilité"],1,"Engagement social et environnemental."],
+["Tailler des légumes en brunoise, c’est un geste professionnel. Quelle famille ?",["Rôles et missions","Métiers","Mobilité"],1,"Gestes et savoir-faire professionnels : la famille Métiers."],
+["« Garder son calme pendant le coup de feu et s’adapter à l’équipe » : quelle famille ?",["soft skills (compétences invisibles)","Mobilité","Compétences de base"],0,"Communiquer, collaborer, s’adapter : ce sont des soft skills."]]},
+{n:"Le contrôle qualité des preuves",ic:"🥘",min:4,q:[
+["Badge « Travailler en équipe » : une attestation de mon chef de cuisine ou de mon tuteur.",["Je la garde","Je l’écarte"],0,"Un retour de tuteur confirme ce que j’ai fait."],
+["Preuve : un récit court « Pendant le service, j’ai transmis les commandes à l’équipe… » avec situation, rôle et résultat.",["Je la garde","Je l’écarte"],0,"Un récit court est une preuve utile."],
+["Preuve : une photo d’un bon de commande où l’on voit le nom d’un client.",["Je la garde","Je l’écarte"],1,"Il faut protéger les autres : masquer noms et données personnelles."],
+["Preuve : « Je sais travailler en équipe, croyez-moi », sans rien montrer.",["Je la garde","Je l’écarte"],1,"Une preuve doit montrer ce que j’ai fait."],
+["Preuve : la photo d’un plat que j’ai dressé, avec une légende, sans donnée sensible.",["Je la garde","Je l’écarte"],0,"Photo légendée sans donnée sensible : utile."],
+["Combien de preuves de nature différente dans ma demande ?",["1","2","10"],1,"Deux preuves de nature différente."]]},
+{n:"Le service : demander et partager",ic:"🍽️",min:4,q:[
+["Dans quel ordre demande-t-on un badge ?",["Preuves, lien, formulaire","Lien, formulaire, preuves","Formulaire, preuves, lien"],1,"Le lien, le formulaire, puis les preuves."],
+["Où conserve-t-on ses open badges ?",["Open Badge Passport","Dans un tiroir de la cuisine","Sur un réseau social uniquement"],0,"Open Badge Passport permet de recevoir, conserver et partager."],
+["Pourquoi mettre un badge en public ?",["Pour être vu","Pour le perdre","Pour le rendre invisible"],0,"Un badge public peut être vu par un recruteur ou un formateur."],
+["À quoi sert une recommandation ?",["À décorer le badge","À confirmer et renforcer la crédibilité","À remplacer les preuves"],1,"Un tuteur, un formateur ou un pair peut confirmer l’expérience."],
+["Mon mot de passe Open Badge Passport…",["Je le partage avec mon équipe","Il est personnel : je ne le donne à personne"],1,"Le mot de passe est personnel."],
+["Dans ma demande, je déclare…",["Ce que j’ai vraiment fait","Ce qui impressionne le plus"],0,"On ne déclare que ce qu’on a vraiment fait."]]}
+];
+var app=document.getElementById("app"),r=0,i=0,sc=0,tot=0,got=[],locked=false,rs=[],wr=[];
+(function(){var e=["🍅","🥕","🧄","🌶️","🥬","🍋","🧅","🍄"],h="";for(var k=0;k<18;k++)h+='<span class="fl" style="left:'+Math.random()*100+'%;font-size:'+(18+Math.random()*16)+'px;animation-duration:'+(10+Math.random()*10)+'s;animation-delay:-'+Math.random()*14+'s">'+e[k%e.length]+'</span>';document.getElementById("fl").innerHTML=h})();
+function sh(a){var o=a.map(function(t,k){return{t:t,k:k}});for(var j=o.length-1;j>0;j--){var m=Math.floor(Math.random()*(j+1)),x=o[j];o[j]=o[m];o[m]=x}return o}
+function plate(){var c=["#e63946","#4caf50","#ff9f1c","#ffd23f","#9b5de5"],pos=[[100,118],[72,132],[128,132],[86,145],[116,146]],h='<svg viewBox="0 0 200 190" role="img" aria-label="Assiette garnie"><g class="steam"><path d="M80 80 q-8-10 0-20 t0-20"/><path d="M100 80 q-8-10 0-20 t0-20"/><path d="M120 80 q-8-10 0-20 t0-20"/></g><text class="hat" x="100" y="38" font-size="34" text-anchor="middle">👨‍🍳</text><ellipse cx="100" cy="140" rx="92" ry="38" fill="#fff" stroke="#c9c2b8" stroke-width="4"/><ellipse cx="100" cy="136" rx="66" ry="26" fill="#f2efe8" stroke="#d9d3c8" stroke-width="2"/>';
+for(var k=0;k<5;k++)h+='<circle class="orn '+(got.indexOf(k)>-1?"on":"off")+'" cx="'+pos[k][0]+'" cy="'+pos[k][1]+'" r="12" fill="'+c[k]+'" stroke="#fff" stroke-width="2"/>';return h+"</svg>"}
+function start(){r=0;sc=0;tot=0;got=[];rs=[];wr=[];intro()}
+function home(){app.innerHTML='<h1>🍳 Le Coup de Feu des Open Badges 🍳</h1><p class="sub">Brigade, en cuisine ! 5 manches pour dresser votre assiette avec vos badges.</p><div class="plate">'+plate()+'</div><div class="card"><p><b>Règle du jeu :</b> répondez aux questions tirées du diaporama INFREP. Réussissez une manche pour gagner un badge et ajouter un ingrédient dans l’assiette.</p><button class="btn go" onclick="start()">👨‍🍳 Lancer le service</button></div>'}
+function intro(){var R=ROUNDS[r];app.innerHTML='<h1>Manche '+(r+1)+' sur 5</h1><div class="plate">'+plate()+'</div><div class="card" style="text-align:center"><div class="big">'+R.ic+'</div><h2>'+R.n+'</h2><p>'+R.q.length+' questions · il faut '+R.min+' bonnes réponses pour gagner le badge.</p><button class="btn go" onclick="i=0;sc=0;ask()">Oui, chef !</button></div>'}
+function ask(){locked=false;if(i===0)wr[r]=[];var R=ROUNDS[r],Q=R.q[i],o=sh(Q[1]),h='<div class="card"><div class="bar"><span class="tag">'+R.ic+' '+R.n+'</span><span>Question '+(i+1)+'/'+R.q.length+'</span></div><div class="prog"><div style="width:'+(i/R.q.length*100)+'%"></div></div><div class="q">'+Q[0]+'</div>';
+o.forEach(function(x){h+='<button class="btn" data-k="'+x.k+'">'+x.t+'</button>'});app.innerHTML=h+'<div id="fb"></div></div>';
+[].forEach.call(app.querySelectorAll("[data-k]"),function(b){b.onclick=function(){pick(b)}})}
+function pick(b){if(locked)return;locked=true;var Q=ROUNDS[r].q[i],k=+b.getAttribute("data-k"),good=k===Q[2];if(good){sc++;tot++}else wr[r].push(Q[0]);
+[].forEach.call(app.querySelectorAll("[data-k]"),function(x){x.disabled=true;if(+x.getAttribute("data-k")===Q[2])x.className="btn ok";else if(x===b)x.className="btn ko"});
+var last=i===ROUNDS[r].q.length-1;document.getElementById("fb").innerHTML='<div class="fb">'+(good?"👏 Parfait, chef ! ":"🔥 Plat brûlé ! ")+Q[3]+'</div><button class="btn go" onclick="next()">'+(last?"Voir le résultat":"Question suivante")+'</button>'}
+function next(){if(++i<ROUNDS[r].q.length)ask();else endRound()}
+function endRound(){var R=ROUNDS[r],win=sc>=R.min;rs[r]=sc;if(win){got.push(r);fall(12)}
+app.innerHTML='<h1>'+ (win?"Badge gagné !":"Presque !")+'</h1><div class="plate">'+plate()+'</div><div class="card" style="text-align:center"><div class="big">'+(win?R.ic:"🥣")+'</div><p><b>'+sc+' sur '+R.q.length+'</b> bonnes réponses.</p><p>'+ (win?"Un ingrédient de plus dans l’assiette : badge « "+R.n+" » obtenu.":"Il fallait "+R.min+" bonnes réponses. Rejouez cette manche pour décrocher l’ingrédient !")+'</p>'+ (win?"":'<button class="btn go" onclick="i=0;sc=0;ask()">🔁 Rejouer la manche</button>')+'<button class="btn go" onclick="after()">'+(r<4?"Manche suivante ➜":"Voir mon assiette finale")+'</button></div>'}
+function after(){if(r<4){r++;intro()}else fin()}
+function fin(){var all=0,ts=0;ROUNDS.forEach(function(x,k){all+=x.q.length;ts+=rs[k]||0});tot=ts;fall(30);var h='<h1>🍽️ Bon appétit ! 🍽️</h1><div class="plate">'+plate()+'</div><div class="card" style="text-align:center"><p><b>'+got.length+' badge'+(got.length>1?"s":"")+' sur 5</b> · '+tot+' bonnes réponses sur '+all+'</p><div class="wall">';
+ROUNDS.forEach(function(R,k){h+='<div class="med '+(got.indexOf(k)>-1?"got":"")+'" title="'+R.n+'">'+R.ic+'</div>'});
+h+='</div><p>'+ (got.length===5?"Assiette complète ! Vous maîtrisez les Open Badges. ⭐":"Rejouez pour garnir toute l’assiette et décrocher tous les badges.")+'</p><p>N’oubliez pas : commencez par repérer une compétence que vous avez déjà mise en pratique en cuisine.</p>'+fiche()+'<button class="btn go" onclick="start()">🔁 Rejouer</button></div>';app.innerHTML=h;var nm=document.getElementById("nm");nm.oninput=function(){document.getElementById("fz").textContent=nm.value||"…"}}
+function fiche(){var d=new Date(),all=0,w=[],h='<div class="fiche"><b>📋 Ma fiche résultat</b><p><input id="nm" maxlength="30" placeholder="Écrivez votre prénom ici" aria-label="Prénom"></p><p>Prénom : <b id="fz">…</b><br>Date : '+d.toLocaleDateString("fr-FR")+' à '+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+'</p><ul>';ROUNDS.forEach(function(R,k){all+=R.q.length;h+='<li>'+ (got.indexOf(k)>-1?"✅":"❌")+' '+R.n+' : <b>'+ (rs[k]||0)+'/'+R.q.length+'</b></li>'});h+='</ul><p>Score total : <b>'+tot+' / '+all+'</b></p>';wr.forEach(function(a){(a||[]).forEach(function(x){w.push(x)})});if(w.length){h+='<p><b>À revoir :</b></p><ul>';w.forEach(function(x){h+='<li>'+x+'</li>'});h+='</ul>'}return h+'<p class="note">📸 Faites une capture d’écran de cette fiche et montrez-la ou envoyez-la à votre formateur.</p></div>'}
+function fall(n){var e=["🍅","⭐","🥕","🍳","✨","🧁"];for(var k=0;k<n;k++){var d=document.createElement("div");d.className="fall";d.textContent=e[k%e.length];d.style.left=Math.random()*95+"%";d.style.animationDelay=Math.random()*1.5+"s";document.body.appendChild(d);setTimeout(function(x){x.remove()}.bind(null,d),5000)}}
+home();
+</script>
+</body>
+</html>
